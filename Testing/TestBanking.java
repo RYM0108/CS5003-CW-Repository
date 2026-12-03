@@ -1,9 +1,13 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
 import java.util.Scanner;
 
 public class TestBanking {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         BankSystem bank = new BankSystem();
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
         System.out.print("Enter Account Number: ");
         String accNum = scanner.nextLine();
@@ -11,32 +15,55 @@ public class TestBanking {
         System.out.print("Enter Account Holder Name: ");
         String name = scanner.nextLine();
 
-        System.out.print("Enter Opening Date (YYYY-MM-DD): ");
-        String openDate = scanner.nextLine();
+        String openDate;
+        while (true) {
+            System.out.print("Enter Opening Date (DD/MM/YYYY): ");
+            openDate = scanner.nextLine();
+            try { LocalDate.parse(openDate, fmt); break; } 
+            catch (Exception e) { System.out.println("Invalid date! Use DD/MM/YYYY."); }
+        }
 
-        System.out.print("Enter Initial Balance: ");
-        double balance = scanner.nextDouble();
-        scanner.nextLine();
+        double balance;
+        while (true) {
+            System.out.print("Enter Initial Balance: ");
+            String input = scanner.nextLine();
+            if (input.matches("\\d+(\\.\\d{1,2})?")) {
+                balance = Double.parseDouble(input);
+                break;
+            }
+            System.out.println("Invalid balance! Enter a positive number (e.g., 200.00).");
+        }
 
         Account acc = new Account(accNum, name, openDate, balance);
         bank.addAccount(acc);
         System.out.println("\nAccount created and stored successfully!\n");
 
         System.out.print("How many transactions do you want to enter? ");
-        int count = scanner.nextInt();
-        scanner.nextLine();
+        int count = Integer.parseInt(scanner.nextLine());
 
         for (int i = 1; i <= count; i++) {
             System.out.println("\n--- Transaction " + i + " ---");
             System.out.print("Enter Type (Deposit / Withdrawal): ");
             String type = scanner.nextLine();
 
-            System.out.print("Enter Amount: ");
-            double amount = scanner.nextDouble();
-            scanner.nextLine();
+            double amount;
+            while (true) {
+                System.out.print("Enter Amount: ");
+                String amtInput = scanner.nextLine();
+                if (amtInput.matches("\\d+(\\.\\d{1,2})?") && Double.parseDouble(amtInput) > 0) {
+                    amount = Double.parseDouble(amtInput);
+                    break;
+                }
+                System.out.println("Invalid amount! Enter a number greater than 0.");
+            }
 
-            System.out.print("Enter Date (YYYY-MM-DD): ");
-            String txDate = scanner.nextLine();
+            String txDate;
+            while (true) {
+                System.out.print("Enter Date (DD/MM/YYYY): ");
+                txDate = scanner.nextLine();
+                try { LocalDate.parse(txDate, fmt); break; } 
+                catch (Exception e) { System.out.println("Invalid date! Use DD/MM/YYYY."); }
+            }
 
             if (type.equalsIgnoreCase("Deposit")) {
                 acc.deposit(amount, txDate);
