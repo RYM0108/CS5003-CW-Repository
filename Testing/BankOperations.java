@@ -67,21 +67,4 @@ public class BankOperations {
     private boolean isValidAmount(double amount) {
         return Double.isFinite(amount) && amount > 0;
     }
-    // Custom Insertion Sort Algorithm (From Scratch)
-    public void insertion_sort(Activity[] activities) {
-        int n = activities.length;
-
-        for (int i = 1; i < n; i++) {
-            Activity key = activities[i];
-            int j = i - 1;
-
-            // Shift elements that are greater than key's transactionAmount to the right
-            // (Change '>' to '<' if you want Descending order: largest to smallest)
-            while (j >= 0 && activities[j].getTransactionAmount() > key.getTransactionAmount()) {
-                activities[j + 1] = activities[j];
-                j = j - 1;
-            }
-            activities[j + 1] = key;
-        }
-    }
 }

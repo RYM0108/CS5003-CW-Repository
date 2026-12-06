@@ -82,11 +82,11 @@ public class TestBanking {
         for (int i = 0; i < size; i++) {
             activityArray[i] = acc.getActivities().get(i);
         }
-
-        BankOperations bankOps = new BankOperations(bank);
-        bankOps.insertion_sort(activityArray);
-
-        System.out.println("\n--- Last 4 Activities for " + acc.getAccountNumber() + " ---");
+        
+        // 2. Call your separate InsertionSort class directly (no object needed!)
+        InsertionSort.insertion_sort(activityArray);
+        
+        System.out.println("\n--- Last 4 Activities for " + acc.getAccountNumber() + " (Sorted) ---");
         for (Activity act : activityArray) {
             System.out.println(act);
         }
