@@ -77,8 +77,17 @@ public class TestBanking {
         System.out.println("\n=== All Accounts in System ===");
         bank.displayAllAccounts();
 
+        int size = acc.getActivities().size();
+        Activity[] activityArray = new Activity[size];
+        for (int i = 0; i < size; i++) {
+            activityArray[i] = acc.getActivities().get(i);
+        }
+
+        BankOperations bankOps = new BankOperations(bank);
+        bankOps.insertion_sort(activityArray);
+
         System.out.println("\n--- Last 4 Activities for " + acc.getAccountNumber() + " ---");
-        for (Activity act : acc.getActivities()) {
+        for (Activity act : activityArray) {
             System.out.println(act);
         }
 
