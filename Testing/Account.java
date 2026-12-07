@@ -1,11 +1,9 @@
-import java.util.LinkedList;
-
 public class Account {
     private String accountNumber;
     private String accountHolderName;
     private String openingDate;
     private double currentBalance;
-    private LinkedList<Activity> activities;
+    private Queue activities;
 
     public Account(String accountNumber, String accountHolderName, String openingDate, double initialBalance) {
         if (initialBalance < 0) {
@@ -15,7 +13,7 @@ public class Account {
         this.accountHolderName = accountHolderName;
         this.openingDate = openingDate;
         this.currentBalance = initialBalance;
-        this.activities = new LinkedList<>();
+        this.activities = new Queue();
     }
 
     public boolean deposit(double amount, String date) {
@@ -43,10 +41,7 @@ public class Account {
     }
 
     private void recordActivity(Activity activityDetail) {
-        if (activities.size() == 4) {
-            activities.removeFirst();
-        }
-        activities.addLast(activityDetail);
+        activities.enqueue(activityDetail);
     }
 
     public String getAccountNumber() {
@@ -65,7 +60,7 @@ public class Account {
         return currentBalance;
     }
 
-    public LinkedList<Activity> getActivities() {
+    public Queue getActivities() {
         return activities;
     }
 }
