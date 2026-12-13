@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class TestBanking {
     public void banking(BankSystem bank) {
-        Scanner scanner = new Scanner(System.in);
+        try (Scanner scanner = new Scanner(System.in)) {
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
         
         int accNum = bank.countAccount();
@@ -39,3 +39,4 @@ public class TestBanking {
         System.out.println("| ----- ACCOUNT CREATED AND STORED! ----- |");
         }
     }
+}

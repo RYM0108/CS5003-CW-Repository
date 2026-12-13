@@ -8,10 +8,12 @@ public class LinearSearch {
         }
 
         for (int i = 0; i < accounts.size(); i++) {
-            if (accountNumber.equals(accounts.get(i).getAccountNumber())) {
+            if (accountNumber.equals(String.valueOf(accounts.get(i).getAccountNumber()))) {
                 return i;
             }
         }
         return -1; // Account not found
     }
 }
+
+
