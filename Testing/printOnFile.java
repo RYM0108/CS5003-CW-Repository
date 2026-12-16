@@ -1,3 +1,5 @@
+//package com.mycompany.bank;
+
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -5,11 +7,11 @@ import java.io.IOException;
 public class printOnFile {
   public void createFile(String str) {
     try {
-      File create = new File("/file.txt"); // TO RUN MUST CHANGE ROUTE TO CURRENT FILE LOCATION
+      File create = new File("./file.txt");
       if (create.createNewFile()) {
         writeFile(str);
       } else {
-      writeFile(str);
+        writeFile(str);
       }
     } catch (IOException e) {
       System.out.println("An error occurred.");
@@ -18,9 +20,9 @@ public class printOnFile {
 
   public void writeFile(String str) {
     try {
-      FileWriter write = new FileWriter("/file.txt"); // TO RUN MUST CHANGE ROUTE
-      write.write(str);
-      write.close();
+      try (FileWriter write = new FileWriter("./file.txt")) {
+        write.write(str);
+      }
     } catch (IOException e) {
       System.out.println("An error occurred.");
     }
